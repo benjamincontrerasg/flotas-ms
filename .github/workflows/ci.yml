@@ -18,18 +18,18 @@ jobs:
         image: postgres:16-alpine
         env:
           POSTGRES_DB: flotas_test_db
-          POSTGRES_USER: postgres
+          POSTGRES_USER: flotas_test_user
           POSTGRES_PASSWORD: ci-test-password
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -d flotas_test_db"
+          --health-cmd "pg_isready -U flotas_test_user -d flotas_test_db"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
       SPRING_PROFILES_ACTIVE: integration
-      TEST_DB_USERNAME: postgres
+      TEST_DB_USERNAME: flotas_test_user
       TEST_DB_PASSWORD: ci-test-password
     steps:
       - name: Obtener código
